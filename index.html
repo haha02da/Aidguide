@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>응급처치 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --bg: #0D0D0F;
+  --surface: #18181C;
+  --surface2: #222228;
+  --surface3: #2A2A32;
+  --red: #FF2D2D;
+  --red-dim: rgba(255,45,45,0.15);
+  --red-border: rgba(255,45,45,0.35);
+  --amber: #FF9500;
+  --amber-dim: rgba(255,149,0,0.12);
+  --green: #30D158;
+  --green-dim: rgba(48,209,88,0.12);
+  --blue: #0A84FF;
+  --blue-dim: rgba(10,132,255,0.12);
+  --text: #F5F5F7;
+  --text2: #A0A0AB;
+  --text3: #58585F;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13,13,15,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  height: 56px;
+}
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 10px var(--red);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100%{box-shadow:0 0 6px var(--red)}
+  50%{box-shadow:0 0 18px var(--red),0 0 30px rgba(255,45,45,0.4)}
+}
+.emergency-btn {
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: opacity 0.15s;
+}
+.emergency-btn:hover { opacity: 0.85; }
+
+/* ── HERO ── */
+.hero {
+  padding: 3.5rem 1.5rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 1rem;
+}
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+}
+.hero h1 span { color: var(--red); }
+.hero p {
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.7;
+  max-width: 500px;
+  margin: 0 auto 2rem;
+  font-weight: 300;
+}
+.search-wrap {
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.search-wrap input {
+  width: 100%;
+  height: 50px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 0 50px 0 18px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.search-wrap input::placeholder { color: var(--text3); }
+.search-wrap input:focus { border-color: rgba(255,45,45,0.5); }
+.search-icon {
+  position: absolute;
+  right: 16px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3);
+  font-size: 18px;
+  pointer-events: none;
+}
+
+/* ── CATEGORY GRID ── */
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 1rem;
+  padding: 0 1.5rem;
+}
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+  padding: 0 1.5rem;
+  max-width: 900px;
+  margin: 0 auto 3rem;
+}
+.cat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.cat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+  border-radius: 14px;
+}
+.cat-card:hover { transform: translateY(-2px); border-color: var(--border2); }
+.cat-card:hover::before { opacity: 1; }
+.cat-card.red::before { background: var(--red-dim); }
+.cat-card.amber::before { background: var(--amber-dim); }
+.cat-card.green::before { background: var(--green-dim); }
+.cat-card.blue::before { background: var(--blue-dim); }
+.cat-card:hover.red { border-color: var(--red-border); }
+.cat-card:hover.amber { border-color: rgba(255,149,0,0.4); }
+.cat-card:hover.green { border-color: rgba(48,209,88,0.35); }
+.cat-card:hover.blue { border-color: rgba(10,132,255,0.35); }
+
+.cat-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+.cat-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+.cat-badge {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 20px;
+  display: inline-block;
+  align-self: flex-start;
+  letter-spacing: 0.04em;
+}
+.badge-red { background: var(--red-dim); color: var(--red); border: 1px solid var(--red-border); }
+.badge-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(255,149,0,0.3); }
+.badge-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(48,209,88,0.3); }
+.badge-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(10,132,255,0.3); }
+
+/* ── GUIDE MODAL ── */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(4px);
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+.overlay.open { display: flex; }
+
+.guide-sheet {
+  background: var(--surface);
+  border-radius: 24px 24px 0 0;
+  border: 1px solid var(--border2);
+  border-bottom: none;
+  width: 100%;
+  max-width: 760px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 0;
+  animation: slideUp 0.3s cubic-bezier(.32,1.2,.64,1);
+}
+@keyframes slideUp {
+  from { transform: translateY(60px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.sheet-handle {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 0;
+}
+.sheet-handle-bar {
+  width: 36px; height: 4px;
+  border-radius: 2px;
+  background: var(--surface3);
+}
+
+.sheet-header {
+  padding: 1.25rem 1.5rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.sheet-header-left { display: flex; align-items: center; gap: 12px; }
+.sheet-title-icon { font-size: 32px; }
+.sheet-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  color: var(--text);
+}
+.sheet-subtitle {
+  font-size: 13px;
+  color: var(--text2);
+  font-weight: 300;
+  margin-top: 3px;
+}
+.close-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 36px; height: 36px;
+  cursor: pointer;
+  color: var(--text2);
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+.close-btn:hover { background: var(--surface3); color: var(--text); }
+
+/* ── ALERT BOX ── */
+.alert-box {
+  margin: 1rem 1.5rem;
+  background: var(--red-dim);
+  border: 1px solid var(--red-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.alert-box .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.alert-box p { font-size: 13px; color: #FF8A8A; line-height: 1.6; font-weight: 400; }
+.alert-box p strong { color: var(--red); font-weight: 700; }
+
+/* ── STEPS ── */
+.steps-container { padding: 0 1.5rem 2rem; }
+.progress-bar {
+  height: 3px;
+  background: var(--surface3);
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.step-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 1rem;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  position: relative;
+}
+.step-card.active {
+  border-color: var(--red-border);
+  background: rgba(255,45,45,0.06);
+}
+.step-card.done {
+  border-color: rgba(48,209,88,0.3);
+  background: rgba(48,209,88,0.05);
+  opacity: 0.75;
+}
+
+.step-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--surface3);
+  border: 1.5px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text2);
+  flex-shrink: 0;
+  transition: all 0.25s;
+}
+.step-card.active .step-num {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(255,45,45,0.4);
+}
+.step-card.done .step-num {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.step-content { flex: 1; }
+.step-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.step-desc {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.65;
+  font-weight: 300;
+}
+.step-card.done .step-title { color: var(--text2); }
+
+.step-tip {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: rgba(255,149,0,0.08);
+  border-left: 2px solid var(--amber);
+  border-radius: 0 6px 6px 0;
+  font-size: 12px;
+  color: #FFBE5C;
+  line-height: 1.6;
+  display: none;
+}
+.step-card.active .step-tip { display: block; }
+
+/* Timer */
+.timer-block {
+  margin-top: 10px;
+  display: none;
+}
+.step-card.active .timer-block { display: flex; align-items: center; gap: 10px; }
+.timer-display {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: var(--red);
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+.timer-btn {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--red-border);
+  background: var(--red-dim);
+  color: var(--red);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.timer-btn:hover { background: rgba(255,45,45,0.25); }
+
+/* Nav buttons */
+.sheet-nav {
+  display: flex;
+  gap: 10px;
+  padding: 1rem 1.5rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.nav-btn {
+  flex: 1;
+  height: 48px;
+  border-radius: 10px;
+  border: none;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.nav-btn.secondary {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--text2);
+}
+.nav-btn.secondary:hover { background: var(--surface3); color: var(--text); }
+.nav-btn.primary {
+  background: var(--red);
+  color: #fff;
+}
+.nav-btn.primary:hover { opacity: 0.88; }
+.nav-btn.done-btn { background: var(--green); color: #fff; }
+
+/* Done state */
+.done-screen {
+  display: none;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+.done-screen.show { display: block; }
+.done-emoji { font-size: 4rem; margin-bottom: 1rem; }
+.done-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  letter-spacing: 0.05em;
+  color: var(--green);
+  margin-bottom: 0.5rem;
+}
+.done-desc { font-size: 14px; color: var(--text2); line-height: 1.7; max-width: 380px; margin: 0 auto 1.5rem; }
+
+/* No-results */
+.no-results {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text3);
+  font-size: 14px;
+  display: none;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2rem 1.5rem 3rem;
+  font-size: 12px;
+  color: var(--text3);
+  line-height: 1.8;
+  border-top: 1px solid var(--border);
+  max-width: 900px;
+  margin: 0 auto;
+}
+footer strong { color: var(--text2); }
+
+/* Scrollbar */
+.guide-sheet::-webkit-scrollbar { width: 4px; }
+.guide-sheet::-webkit-scrollbar-track { background: transparent; }
+.guide-sheet::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">
+    <div class="logo-dot"></div>
+    응급처치 가이드
+  </div>
+  <button class="emergency-btn" onclick="callEmergency()">📞 119 신고</button>
+</header>
+
+<div class="hero">
+  <p class="hero-eyebrow">Emergency First Aid Guide</p>
+  <h1>침착하게.<br><span>단계별로.</span></h1>
+  <p>응급 상황에서 올바른 처치는 생명을 구합니다.<br>상황을 선택하면 즉시 단계별 가이드를 확인하세요.</p>
+  <div class="search-wrap">
+    <input type="text" placeholder="상황 검색... (예: 화상, 심정지)" id="searchInput" oninput="filterCards()">
+    <span class="search-icon">🔍</span>
+  </div>
+</div>
+
+<div style="max-width:900px;margin:0 auto;">
+  <p class="section-label">긴급 상황</p>
+  <div class="category-grid" id="catGrid">
+
+    <div class="cat-card red" onclick="openGuide('cpr')">
+      <div class="cat-icon">❤️</div>
+      <div class="cat-name">심폐소생술 (CPR)</div>
+      <div class="cat-badge badge-red">최고 긴급</div>
+    </div>
+
+    <div class="cat-card red" onclick="openGuide('choking')">
+      <div class="cat-icon">🫁</div>
+      <div class="cat-name">기도 폐쇄 (질식)</div>
+      <div class="cat-badge badge-red">최고 긴급</div>
+    </div>
+
+    <div class="cat-card amber" onclick="openGuide('bleeding')">
+      <div class="cat-icon">🩸</div>
+      <div class="cat-name">심한 출혈</div>
+      <div class="cat-badge badge-amber">긴급</div>
+    </div>
+
+    <div class="cat-card amber" onclick="openGuide('burn')">
+      <div class="cat-icon">🔥</div>
+      <div class="cat-name">화상</div>
+      <div class="cat-badge badge-amber">긴급</div>
+    </div>
+
+    <div class="cat-card amber" onclick="openGuide('fracture')">
+      <div class="cat-icon">🦴</div>
+      <div class="cat-name">골절 / 탈구</div>
+      <div class="cat-badge badge-amber">긴급</div>
+    </div>
+
+    <div class="cat-card amber" onclick="openGuide('seizure')">
+      <div class="cat-icon">⚡</div>
+      <div class="cat-name">경련 / 발작</div>
+      <div class="cat-badge badge-amber">긴급</div>
+    </div>
+
+    <div class="cat-card green" onclick="openGuide('sprain')">
+      <div class="cat-icon">🦵</div>
+      <div class="cat-name">염좌 / 타박상</div>
+      <div class="cat-badge badge-green">일반</div>
+    </div>
+
+    <div class="cat-card green" onclick="openGuide('nosebleed')">
+      <div class="cat-icon">👃</div>
+      <div class="cat-name">코피</div>
+      <div class="cat-badge badge-green">일반</div>
+    </div>
+
+    <div class="cat-card blue" onclick="openGuide('heatstroke')">
+      <div class="cat-icon">🌡️</div>
+      <div class="cat-name">열사병 / 열탈진</div>
+      <div class="cat-badge badge-blue">주의</div>
+    </div>
+
+    <div class="cat-card blue" onclick="openGuide('fainting')">
+      <div class="cat-icon">💫</div>
+      <div class="cat-name">실신 / 기절</div>
+      <div class="cat-badge badge-blue">주의</div>
+    </div>
+
+    <div class="cat-card blue" onclick="openGuide('poisoning')">
+      <div class="cat-icon">☠️</div>
+      <div class="cat-name">중독 / 약물 과다</div>
+      <div class="cat-badge badge-blue">주의</div>
+    </div>
+
+    <div class="cat-card green" onclick="openGuide('eyeinjury')">
+      <div class="cat-icon">👁️</div>
+      <div class="cat-name">눈 이물질 / 부상</div>
+      <div class="cat-badge badge-green">일반</div>
+    </div>
+
+  </div>
+  <div class="no-results" id="noResults">검색 결과가 없습니다. 다른 키워드를 시도해보세요.</div>
+</div>
+
+<footer>
+  <strong>⚠️ 의료 면책 고지</strong><br>
+  이 가이드는 전문 의료 교육을 대체하지 않습니다. 응급 상황 시 반드시 <strong>119</strong>에 먼저 신고하세요.<br>
+  정기적으로 공인 응급처치 교육을 받으시길 권장합니다.
+</footer>
+
+<!-- GUIDE MODAL -->
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="guide-sheet" id="guideSheet">
+    <div class="sheet-handle"><div class="sheet-handle-bar"></div></div>
+    <div class="sheet-header">
+      <div class="sheet-header-left">
+        <div class="sheet-title-icon" id="sheetIcon"></div>
+        <div>
+          <div class="sheet-title" id="sheetTitle"></div>
+          <div class="sheet-subtitle" id="sheetSub"></div>
+        </div>
+      </div>
+      <button class="close-btn" onclick="closeGuide()">✕</button>
+    </div>
+    <div class="alert-box" id="alertBox">
+      <div class="alert-icon">🚨</div>
+      <p id="alertText"></p>
+    </div>
+    <div class="steps-container" id="stepsContainer">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div id="stepsList"></div>
+    </div>
+    <div class="done-screen" id="doneScreen">
+      <div class="done-emoji">✅</div>
+      <div class="done-title">처치 완료</div>
+      <p class="done-desc" id="doneDesc"></p>
+      <button class="nav-btn done-btn" onclick="closeGuide()" style="max-width:240px;margin:0 auto;display:block;">닫기</button>
+    </div>
+    <div class="sheet-nav" id="sheetNav">
+      <button class="nav-btn secondary" id="prevBtn" onclick="prevStep()">← 이전</button>
+      <button class="nav-btn primary" id="nextBtn" onclick="nextStep()">다음 단계 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const GUIDES = {
+  cpr: {
+    icon:'❤️', title:'심폐소생술 (CPR)',
+    sub:'성인 기준 / 전문 의료진 도착 전 조치',
+    alert:'<strong>즉시 119에 신고하세요!</strong> CPR은 전문 구조대가 도착할 때까지 지속해야 합니다. 주변에 AED가 있다면 즉시 사용하세요.',
+    done:'CPR을 지속하면서 전문 구조대를 기다리세요. 교대할 사람이 있으면 2분마다 교대하여 피로를 줄이세요.',
+    steps:[
+      {title:'안전 확인 & 의식 확인',desc:'환자 주변이 안전한지 확인 후, 어깨를 두드리며 "괜찮으세요?"라고 큰 소리로 묻습니다. 반응이 없으면 즉시 다음 단계로 이동합니다.',tip:'절대 혼자 들어 올리거나 옮기지 마세요.'},
+      {title:'119 신고 & AED 요청',desc:'큰 소리로 주변에 도움을 요청합니다. "저기 계신 분, 119에 신고해 주세요!" 특정인을 지목하여 지시해야 합니다. 동시에 AED를 가져올 사람을 지목하세요.',tip:'막연한 도움 요청은 아무도 행동하지 않습니다. 반드시 특정인을 지목하세요.'},
+      {title:'호흡 확인 (10초)',desc:'환자의 머리를 뒤로 젖히고 턱을 들어 기도를 열어줍니다. 귀를 가슴에 대고 10초 이내로 호흡 유무를 확인합니다. 정상 호흡이 없으면 즉시 가슴 압박을 시작합니다.',timer:10,tip:'비정상적인 헐떡임(gasping)은 호흡으로 보지 않습니다.'},
+      {title:'가슴 압박 (30회)',desc:'두 손을 깍지 끼고 가슴 중앙(흉골 하반부)에 올립니다. 팔을 곧게 편 상태로 5~6cm 깊이로 강하게, 빠르게 압박합니다. 분당 100~120회 속도(♩빠빠빠빠 리듬)로 30회 연속 시행합니다.',timer:18,tip:'압박 후 가슴이 완전히 올라오도록 힘을 완전히 빼주세요.'},
+      {title:'인공호흡 (2회)',desc:'머리를 뒤로 젖히고 코를 막은 후, 환자 입에 밀착하여 1초간 숨을 불어넣습니다. 가슴이 올라오는 것을 확인하며 2회 시행합니다. 인공호흡이 어렵다면 가슴 압박만 지속해도 됩니다.',tip:'한 번에 너무 많은 공기를 넣지 마세요. 위장으로 공기가 들어갈 수 있습니다.'},
+      {title:'30:2 사이클 반복',desc:'가슴 압박 30회 → 인공호흡 2회를 반복합니다. AED가 도착하면 즉시 적용하고, 분석 중에는 절대 환자를 만지지 마세요. 전문 구조대가 도착하거나 환자가 정상 호흡을 회복할 때까지 지속합니다.',tip:'2분마다 교대하면 피로를 줄이고 압박 효과를 유지할 수 있습니다.'},
+    ]
+  },
+  choking: {
+    icon:'🫁', title:'기도 폐쇄 (질식)',
+    sub:'하임리히 구명법',
+    alert:'<strong>환자가 말하거나 기침할 수 있다면 스스로 기침하게 유도하세요.</strong> 전혀 숨을 못 쉬거나 의식을 잃으면 즉시 119에 신고하세요.',
+    done:'이물질이 제거된 후에도 반드시 병원을 방문하여 기도 및 복부 손상 여부를 확인하세요.',
+    steps:[
+      {title:'심각도 확인',desc:'"숨을 쉴 수 있나요?"라고 물어봅니다. 말을 하거나 기침을 할 수 있으면 스스로 기침하도록 격려합니다. 말도 기침도 못 하고 얼굴이 파래지면 즉각 조치합니다.'},
+      {title:'등 두드리기 (5회)',desc:'환자 옆에 서서 한 손으로 가슴을 지지하고 몸을 앞으로 숙이게 합니다. 손꿈치(손바닥 아래 단단한 부분)로 어깨뼈 사이를 강하게 5회 두드립니다.',tip:'강하고 빠르게, 매번 이물질이 나오는지 확인합니다.'},
+      {title:'하임리히법 (5회)',desc:'환자 뒤에 서서 한 발을 사이에 넣어 지지합니다. 배꼽 위, 명치 아래에 주먹을 올리고 다른 손으로 감쌉니다. 안쪽 위 방향(J자)으로 강하게 5회 당깁니다.',tip:'너무 높거나 낮으면 효과가 없습니다. 명치와 배꼽 사이를 정확히 찾으세요.'},
+      {title:'반복 & 의식 확인',desc:'등 두드리기 5회 + 하임리히법 5회를 이물질이 나오거나 전문 도움이 올 때까지 반복합니다. 환자가 의식을 잃으면 즉시 바닥에 눕히고 CPR을 시작합니다.'},
+    ]
+  },
+  bleeding: {
+    icon:'🩸', title:'심한 출혈',
+    sub:'지혈 및 쇼크 예방',
+    alert:'<strong>즉시 119에 신고하세요!</strong> 출혈이 멈추지 않거나 쇼크 증상(창백, 차가운 피부, 빠른 맥박)이 있으면 매우 위험합니다.',
+    done:'지혈 후에도 반드시 의료 기관을 방문하여 정확한 처치를 받아야 합니다. 붕대를 풀지 마세요.',
+    steps:[
+      {title:'보호 장갑 착용',desc:'가능하다면 라텍스 또는 비닐 장갑을 착용합니다. 없다면 비닐봉지, 여러 겹의 천 등으로 손을 보호합니다. 감염 예방을 위해 중요합니다.'},
+      {title:'직접 압박 지혈',desc:'깨끗한 천이나 거즈를 상처에 대고 양손으로 강하게 압박합니다. 최소 10분간 지속적으로 압박하며, 중간에 확인하기 위해 절대 떼지 않습니다.',timer:600,tip:'피가 천을 적시면 그 위에 새 천을 덧대고 계속 압박합니다. 기존 천을 제거하지 마세요.'},
+      {title:'환부 거상',desc:'가능하다면 출혈 부위를 심장보다 높이 올립니다. 팔다리 부상이라면 쿠션이나 옷 등으로 받쳐줍니다. 골절이 의심되는 경우에는 움직이지 않습니다.'},
+      {title:'지혈대 (지혈 안 될 때)',desc:'사지의 출혈이 지속된다면 지혈대를 상처보다 5~7cm 위에 묶습니다. 천이나 넥타이를 2회 감고 막대기로 조여 출혈이 멈출 때까지 돌립니다. 적용 시간을 반드시 기록하세요.',tip:'지혈대 적용 시간을 피부에 직접 적어두세요. 장시간 적용 시 조직 손상 위험이 있습니다.'},
+      {title:'쇼크 예방',desc:'환자를 눕히고 다리를 20~30cm 높이 올려줍니다(골절 제외). 담요 등으로 체온을 유지하고 음식, 음료는 절대 주지 않습니다. 구조대가 도착할 때까지 의식과 호흡을 계속 확인합니다.'},
+    ]
+  },
+  burn: {
+    icon:'🔥', title:'화상',
+    sub:'열, 화학물질, 전기 화상',
+    alert:'<strong>얼굴, 손, 발, 생식기, 대관절 화상이거나 넓은 범위(손바닥×9배 이상)는 즉시 119에 신고하세요.</strong> 화학·전기 화상도 반드시 병원 방문이 필요합니다.',
+    done:'화상 부위를 깨끗하게 유지하고 절대 터뜨리지 마세요. 2도 이상 화상은 반드시 의료 기관을 방문하세요.',
+    steps:[
+      {title:'위험원 제거',desc:'전기 화상이라면 전원을 먼저 차단합니다. 화학 화상이라면 오염된 옷과 장신구를 제거합니다(단, 피부에 붙어있으면 제거 금지). 추가 피해를 막는 것이 최우선입니다.'},
+      {title:'찬물로 냉각 (20분)',desc:'화상 부위를 흐르는 찬물(15~25°C)에 최소 20분간 냉각합니다. 얼음, 버터, 치약 등은 절대 사용 금지입니다. 냉각이 늦어질수록 손상이 깊어집니다.',timer:1200,tip:'냉각 시 저체온증을 주의하세요. 화상 부위만 냉각하고 나머지는 따뜻하게 유지하세요.'},
+      {title:'청결 유지 & 드레싱',desc:'깨끗한 물이나 생리식염수로 상처를 부드럽게 씻어냅니다. 물집은 절대 터뜨리지 않습니다. 소독된 거즈나 깨끗한 천으로 느슨하게 덮어줍니다.',tip:'화상 전용 드레싱 제품이 있다면 더욱 좋습니다. 일반 솜은 상처에 달라붙으므로 사용하지 마세요.'},
+      {title:'경과 관찰 & 병원 방문',desc:'1도 화상(발적만 있음)은 충분한 냉각 후 회복 가능하지만, 2도 이상(물집 발생) 또는 넓은 범위는 반드시 병원을 방문합니다. 화상 이후 감염 증상(열감, 고름, 악취)이 있으면 즉시 방문합니다.'},
+    ]
+  },
+  fracture: {
+    icon:'🦴', title:'골절 / 탈구',
+    sub:'뼈 골절 및 관절 탈구 응급처치',
+    alert:'<strong>목, 척추 손상이 의심되면 절대 움직이지 마세요!</strong> 개방성 골절(뼈 돌출), 심한 변형, 감각 마비가 있다면 즉시 119에 신고하세요.',
+    done:'고정 상태를 유지하며 병원으로 이동하세요. 절대 직접 뼈를 맞추려 하지 마세요.',
+    steps:[
+      {title:'손상 범위 확인',desc:'의식, 호흡을 우선 확인합니다. 개방성 골절(피부가 뚫림), 맥박 소실, 감각 이상, 심한 변형이 있는지 확인합니다. 있다면 즉시 119에 신고합니다.'},
+      {title:'고정 (부목)',desc:'손상 부위 위아래 관절을 포함하여 고정합니다. 판자, 우산, 신문지 등으로 임시 부목을 만들어 삼각건이나 천으로 고정합니다. 순환 장애가 생기지 않도록 너무 꽉 조이지 않습니다.',tip:'발목 골절은 베개나 담요로 감싸 고정해도 됩니다.'},
+      {title:'냉찜질',desc:'부종과 통증 완화를 위해 수건에 싼 얼음 팩을 손상 부위에 올립니다. 직접 피부에 대지 않으며, 20분 적용 후 20분 휴식을 반복합니다.',timer:1200,tip:'얼음 팩을 직접 피부에 대면 동상이 생길 수 있습니다.'},
+      {title:'높이 올리기 & 병원 이동',desc:'가능하다면 손상 부위를 심장보다 높이 유지합니다. 절대 탈구된 관절을 억지로 맞추려 하지 마세요. 고정한 상태 그대로 병원으로 이동합니다.'},
+    ]
+  },
+  seizure: {
+    icon:'⚡', title:'경련 / 발작',
+    sub:'뇌전증 및 발작 응급처치',
+    alert:'<strong>발작이 5분 이상 지속되거나, 멈추지 않고 반복되거나, 의식 회복이 안 되면 즉시 119에 신고하세요.</strong>',
+    done:'발작 후 환자가 혼란스러워하는 것은 정상입니다. 조용하고 안전한 곳에서 회복하도록 돕고, 첫 발작이라면 반드시 병원을 방문하세요.',
+    steps:[
+      {title:'주변 위험물 제거',desc:'환자 주변의 가구, 날카로운 물건 등을 치웁니다. 환자를 억지로 잡거나 움직임을 막지 않습니다. 발작 시간을 기록하기 시작합니다.',tip:'발작을 막으려고 몸을 잡으면 골절 등 추가 손상이 생길 수 있습니다.'},
+      {title:'안전 자세',desc:'머리 아래에 부드러운 것(옷 등)을 받쳐 보호합니다. 안경이 있다면 제거합니다. 발작이 멈추면 회복 자세(옆으로 눕히기)를 취해 기도가 막히지 않도록 합니다.',tip:'절대 입 안에 손가락이나 물건을 넣지 마세요. 의식 없는 환자는 음식, 음료를 주지 않습니다.'},
+      {title:'발작 관찰 & 시간 기록',desc:'발작 시간, 움직임 패턴(어느 부위가 먼저 떨렸는지), 의식 여부를 관찰합니다. 발작이 멈추면 의식 회복 여부를 확인합니다. 5분 이상 지속 시 즉시 119에 신고합니다.'},
+      {title:'회복 및 안심',desc:'발작 후 환자가 의식을 회복하면 옆에 있어주며 안심시킵니다. 발작 후 졸음이나 혼란은 정상입니다. 뇌전증 병력이 없는 첫 발작이라면 반드시 병원을 방문합니다.'},
+    ]
+  },
+  sprain: {
+    icon:'🦵', title:'염좌 / 타박상',
+    sub:'RICE 처치법',
+    alert:'골절이 의심되거나(체중을 전혀 못 버팀, 심한 변형), 심한 통증이 지속되면 병원을 방문하세요.',
+    done:'RICE 처치 후 48~72시간이 지나도 호전이 없으면 병원을 방문하세요.',
+    steps:[
+      {title:'R — 휴식 (Rest)',desc:'손상 부위를 즉시 사용 중단하고 안정을 취합니다. 목발이나 보조기구를 사용하여 손상 부위에 체중이 실리지 않도록 합니다.'},
+      {title:'I — 냉찜질 (Ice)',desc:'수건에 싼 얼음 팩을 손상 부위에 20분간 올립니다. 20분 휴식 후 반복하며, 처음 48~72시간 동안 시행합니다. 직접 피부에 대지 않습니다.',timer:1200},
+      {title:'C — 압박 (Compression)',desc:'탄력붕대나 압박 스타킹으로 손상 부위를 감습니다. 너무 꽉 조이면 순환이 방해되므로 손가락(발가락)이 저리면 즉시 느슨하게 합니다.',tip:'발끝부터 감아 올라오며 감는 것이 올바른 방법입니다.'},
+      {title:'E — 거상 (Elevation)',desc:'손상 부위를 심장보다 높이 올려 부종을 줄입니다. 쿠션이나 베개로 받쳐주고, 특히 수면 시에도 유지합니다. 처음 48시간이 가장 중요합니다.'},
+    ]
+  },
+  nosebleed: {
+    icon:'👃', title:'코피',
+    sub:'비출혈 응급처치',
+    alert:'30분 이상 지속되거나, 머리 부상 후 코피가 나거나, 피와 함께 뇌척수액처럼 맑은 액체가 나오면 즉시 119에 신고하세요.',
+    done:'코피가 멈춘 후 2~3시간은 코를 풀거나 과격한 활동을 피하세요.',
+    steps:[
+      {title:'올바른 자세',desc:'앉거나 서서 머리를 약간 앞으로 숙입니다. 절대 뒤로 젖히지 않습니다 — 피가 목으로 넘어가 구토를 유발하거나 기도를 막을 수 있습니다.',tip:'뒤로 젖히는 것은 흔한 오해입니다. 반드시 앞으로 숙이세요.'},
+      {title:'코 압박 (10~15분)',desc:'엄지와 검지로 코의 물렁한 부분(콧볼 위)을 잡고 강하게 압박합니다. 최소 10분간 중단하지 않고 유지합니다. 입으로 호흡합니다.',timer:600,tip:'중간에 확인하기 위해 풀지 마세요. 타이머를 설정하고 기다리는 것이 좋습니다.'},
+      {title:'냉찜질 보조',desc:'차가운 수건이나 얼음 팩을 코 위에 올려 혈관 수축을 돕습니다. 코피가 멈춘 후 30분~1시간은 코를 풀거나 코를 만지지 않습니다.'},
+    ]
+  },
+  heatstroke: {
+    icon:'🌡️', title:'열사병 / 열탈진',
+    sub:'고온 환경 응급처치',
+    alert:'<strong>열사병(피부가 뜨겁고 건조, 의식 혼란, 40°C 이상 체온)은 즉시 119에 신고하세요!</strong> 열탈진은 즉각 처치하면 회복 가능합니다.',
+    done:'열탈진 회복 후에도 24~48시간은 충분히 수분을 보충하고 서늘한 환경에서 쉬세요.',
+    steps:[
+      {title:'서늘한 곳으로 이동',desc:'즉시 그늘지고 서늘한 장소(에어컨 공간)로 이동합니다. 꽉 끼는 옷과 불필요한 의복을 제거합니다. 선풍기나 부채로 바람을 보내줍니다.'},
+      {title:'체온 낮추기',desc:'젖은 시트나 수건으로 몸을 감쌉니다. 목, 겨드랑이, 사타구니(대혈관 부위)에 차가운 팩을 올립니다. 미지근한 물을 분무하며 부채질합니다. 절대 차가운 물에 완전히 담그지 않습니다.'},
+      {title:'수분 보충',desc:'의식이 있고 삼킬 수 있다면 시원한 물이나 스포츠음료를 천천히 마시게 합니다. 의식이 없거나 구역질을 하면 음식·음료를 주지 않습니다. 알코올, 카페인은 금지입니다.',tip:'한 번에 많이 마시면 오히려 구토를 유발합니다. 조금씩 자주 마시게 하세요.'},
+      {title:'경과 관찰',desc:'체온, 의식 상태를 계속 확인합니다. 의식 혼란, 경련, 구토가 생기면 즉시 119에 신고합니다. 열탈진은 30분 이내 회복되나, 그렇지 않으면 열사병으로 진행 가능합니다.'},
+    ]
+  },
+  fainting: {
+    icon:'💫', title:'실신 / 기절',
+    sub:'의식 소실 응급처치',
+    alert:'외상(머리 부상 등)과 함께 발생했거나, 5분 이상 의식이 돌아오지 않거나, 호흡이 없으면 즉시 119에 신고하세요.',
+    done:'실신 원인을 파악하는 것이 중요합니다. 처음 실신했거나 반복된다면 반드시 병원을 방문하세요.',
+    steps:[
+      {title:'안전하게 눕히기',desc:'쓰러질 것 같아 보이면 바닥에 안전하게 눕힙니다. 이미 쓰러졌다면 위험한 자세(의자에 걸친 등)를 즉시 수정합니다. 머리 부상이 없는지 확인합니다.'},
+      {title:'다리 올리기',desc:'다리를 30~45도 올려 뇌로 혈액이 가도록 돕습니다. 골절이나 부상이 없다면 수행합니다. 꽉 끼는 옷(넥타이, 벨트)을 느슨하게 합니다.',tip:'이 자세는 혈관미주신경성 실신(가장 흔한 유형)에 매우 효과적입니다.'},
+      {title:'신선한 공기 확보',desc:'주변 사람들을 물러나게 하여 공간을 확보합니다. 창문을 열거나 선풍기를 켜 신선한 공기를 공급합니다. 얼굴에 조심스럽게 바람을 부쳐줄 수 있습니다.'},
+      {title:'의식 회복 확인',desc:'대부분 1~2분 내 의식이 돌아옵니다. 의식이 돌아오면 즉시 일으켜 세우지 말고 잠시 누운 상태를 유지합니다. 천천히 앉고, 그 다음 천천히 일어나도록 돕습니다.',tip:'갑자기 일어서면 다시 실신할 수 있습니다. 5~10분간 누운 상태를 유지하세요.'},
+    ]
+  },
+  poisoning: {
+    icon:'☠️', title:'중독 / 약물 과다',
+    sub:'섭취·흡입·접촉 중독 처치',
+    alert:'<strong>즉시 119 또는 독극물센터(1588-1128)에 신고하세요!</strong> 무엇을, 얼마나, 언제 복용/접촉했는지 알면 즉시 알려주세요.',
+    done:'임의로 구토를 유발하지 마세요. 전문가의 지시에 따라서만 처치하세요.',
+    steps:[
+      {title:'즉시 신고 & 정보 확인',desc:'즉시 119 또는 중독센터(1588-1128)에 신고합니다. 중독 물질(이름, 용량), 복용 경로(섭취/흡입/접촉), 시간, 환자 나이·체중을 파악하여 전달합니다.',tip:'약이나 화학물질 용기를 버리지 마세요. 응급실에 가져가면 처치에 매우 도움이 됩니다.'},
+      {title:'기도 확보',desc:'의식이 있으면 입 안에 남은 물질을 조심스럽게 제거합니다. 의식이 없거나 경련이 있다면 회복 자세(옆으로 눕히기)로 기도를 확보합니다. 호흡을 계속 확인합니다.'},
+      {title:'피부/눈 접촉 시',desc:'화학물질이 피부에 닿았다면 오염된 옷을 제거하고 15~20분간 흐르는 물로 씻습니다. 눈에 들어갔다면 코 방향에서 귀 방향으로 15~20분간 흘려줍니다. 보호 장갑을 착용하고 처치합니다.',timer:1200},
+      {title:'전문가 지시 대기',desc:'절대 임의로 구토를 유발하지 마세요 (부식성 물질, 석유 제품은 더 큰 손상을 줄 수 있습니다). 전문가 지시 없이 물이나 우유를 먹이지 마세요. 119 구조대 또는 전문가의 지시에 따라서만 행동합니다.'},
+    ]
+  },
+  eyeinjury: {
+    icon:'👁️', title:'눈 이물질 / 부상',
+    sub:'이물질 제거 및 눈 부상 응급처치',
+    alert:'화학물질이 눈에 들어갔거나, 눈을 찔렸거나, 시력 변화가 있으면 즉시 119에 신고하거나 안과를 방문하세요.',
+    done:'눈을 비비거나 만지지 말고, 가능한 빨리 안과를 방문하세요.',
+    steps:[
+      {title:'손 씻기 & 눈 비비지 않기',desc:'처치 전 비누로 손을 깨끗이 씻습니다. 절대 눈을 비비거나 이물질을 억지로 제거하려 하지 않습니다. 눈을 계속 깜박여 자연적으로 배출되게 합니다.'},
+      {title:'세척 (이물질/화학물질)',desc:'세면대나 샤워로 미지근한 물을 코 방향에서 귀 방향으로 15~20분간 흘려줍니다. 안약이나 생리식염수가 있다면 사용합니다. 렌즈를 착용 중이라면 먼저 제거합니다.',timer:1200,tip:'화학물질이 들어갔다면 즉시 대량의 물로 세척하고 즉시 응급실을 방문합니다.'},
+      {title:'이물질 위치 확인',desc:'밝은 곳에서 손으로 눈꺼풀을 살며시 열고 확인합니다. 아래 눈꺼풀: 아래로 당겨 확인. 위 눈꺼풀: 눈꺼풀을 뒤집어 확인합니다. 보이는 이물질은 젖은 면봉 끝이나 젖은 거즈 모서리로 조심스럽게 제거합니다.',tip:'눈동자(각막) 위에 박힌 이물질은 절대 건드리지 마세요.'},
+      {title:'눈 보호 & 병원 방문',desc:'이물질이 제거되지 않거나 통증이 계속되면 눈을 감고 깨끗한 거즈로 가볍게 덮습니다. 눈을 압박하지 않습니다. 가능한 빨리 안과를 방문합니다.'},
+    ]
+  },
+};
+
+let currentGuide = null;
+let currentStep = 0;
+let timerInterval = null;
+let timerSeconds = 0;
+
+function openGuide(key) {
+  const g = GUIDES[key];
+  if (!g) return;
+  currentGuide = g;
+  currentStep = 0;
+  clearTimer();
+
+  document.getElementById('sheetIcon').textContent = g.icon;
+  document.getElementById('sheetTitle').textContent = g.title;
+  document.getElementById('sheetSub').textContent = g.sub;
+  document.getElementById('alertText').innerHTML = g.alert;
+  document.getElementById('doneDesc').textContent = g.done;
+
+  document.getElementById('stepsContainer').style.display = 'block';
+  document.getElementById('doneScreen').classList.remove('show');
+  document.getElementById('sheetNav').style.display = 'flex';
+
+  renderSteps();
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('guideSheet').scrollTop = 0;
+}
+
+function renderSteps() {
+  const g = currentGuide;
+  const list = document.getElementById('stepsList');
+  const total = g.steps.length;
+  const pct = ((currentStep + 1) / total) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  list.innerHTML = g.steps.map((s, i) => {
+    const isActive = i === currentStep;
+    const isDone = i < currentStep;
+    let cls = 'step-card';
+    if (isActive) cls += ' active';
+    if (isDone) cls += ' done';
+
+    const numContent = isDone ? '✓' : (i + 1);
+    const tip = s.tip ? `<div class="step-tip">💡 ${s.tip}</div>` : '';
+    const timerHtml = (isActive && s.timer) ? `
+      <div class="timer-block">
+        <div class="timer-display" id="timerDisplay">
+          ${formatTime(s.timer)}
+        </div>
+        <button class="timer-btn" id="timerStartBtn" onclick="startTimer(${s.timer})">▶ 타이머 시작</button>
+      </div>` : '';
+
+    return `
+      <div class="${cls}" onclick="jumpStep(${i})">
+        <div class="step-num">${numContent}</div>
+        <div class="step-content">
+          <div class="step-title">${s.title}</div>
+          <div class="step-desc">${s.desc}</div>
+          ${tip}
+          ${timerHtml}
+        </div>
+      </div>`;
+  }).join('');
+
+  // Update nav
+  const nextBtn = document.getElementById('nextBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  prevBtn.style.display = currentStep === 0 ? 'none' : 'block';
+
+  if (currentStep === total - 1) {
+    nextBtn.textContent = '처치 완료 ✓';
+    nextBtn.className = 'nav-btn done-btn';
+  } else {
+    nextBtn.textContent = '다음 단계 →';
+    nextBtn.className = 'nav-btn primary';
+  }
+}
+
+function jumpStep(i) {
+  clearTimer();
+  currentStep = i;
+  renderSteps();
+}
+
+function nextStep() {
+  clearTimer();
+  if (currentStep < currentGuide.steps.length - 1) {
+    currentStep++;
+    renderSteps();
+    document.getElementById('guideSheet').scrollTop = 0;
+  } else {
+    showDone();
+  }
+}
+
+function prevStep() {
+  clearTimer();
+  if (currentStep > 0) {
+    currentStep--;
+    renderSteps();
+  }
+}
+
+function showDone() {
+  document.getElementById('stepsContainer').style.display = 'none';
+  document.getElementById('sheetNav').style.display = 'none';
+  document.getElementById('doneScreen').classList.add('show');
+}
+
+function startTimer(seconds) {
+  clearTimer();
+  timerSeconds = seconds;
+  updateTimerDisplay();
+  document.getElementById('timerStartBtn').textContent = '⏹ 중지';
+  document.getElementById('timerStartBtn').onclick = () => clearTimer();
+
+  timerInterval = setInterval(() => {
+    timerSeconds--;
+    updateTimerDisplay();
+    if (timerSeconds <= 0) {
+      clearTimer();
+      document.getElementById('timerDisplay').textContent = '완료!';
+      document.getElementById('timerStartBtn').textContent = '✓ 완료';
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('timerDisplay');
+  if (el) el.textContent = formatTime(timerSeconds);
+}
+
+function clearTimer() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+}
+
+function formatTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return (m > 0 ? m + ':' : '') + String(sec).padStart(2, '0') + (m > 0 ? '' : '초');
+}
+
+function closeGuide() {
+  clearTimer();
+  document.getElementById('overlay').classList.remove('open');
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('overlay')) closeGuide();
+}
+
+function callEmergency() {
+  if (confirm('119에 전화를 연결하시겠습니까?')) {
+    window.location.href = 'tel:119';
+  }
+}
+
+function filterCards() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const cards = document.querySelectorAll('.cat-card');
+  let visible = 0;
+  const keyMap = {
+    cpr:['심폐소생술','cpr','심정지','심장'],
+    choking:['기도','질식','하임리히','이물'],
+    bleeding:['출혈','피','지혈','상처'],
+    burn:['화상','불','뜨거'],
+    fracture:['골절','뼈','탈구'],
+    seizure:['경련','발작','뇌전증'],
+    sprain:['염좌','삠','타박상','rice'],
+    nosebleed:['코피','비출혈'],
+    heatstroke:['열사병','열탈진','더위'],
+    fainting:['실신','기절','의식'],
+    poisoning:['중독','약물','독'],
+    eyeinjury:['눈','이물질','안구'],
+  };
+  const keys = Object.keys(GUIDES);
+
+  cards.forEach((card, i) => {
+    const key = keys[i];
+    const g = GUIDES[key];
+    const searchStr = (g.title + g.sub + (keyMap[key]||[]).join('')).toLowerCase();
+    const match = !q || searchStr.includes(q);
+    card.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+
+  document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+}
+</script>
+</body>
+</html>
